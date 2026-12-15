@@ -131,6 +131,23 @@ HRESULT WINAPI CoCreateInstance_Relay(
     }
 }
 
+// Accepting a Steam lobby invite starts the game with "+connect_lobby <id>", while "Join Game"
+// passes the lobby's "connect" rich presence, "+connect <id>". This runs before the game reads
+// its command line, so turning the first into the second makes invites work like "Join Game".
+void RewriteLobbyInviteArgument()
+{
+    if (char* pArg = strstr(GetCommandLineA(), "+connect_lobby"))
+    {
+        char* pSuffix = pArg + strlen("+connect");
+        memmove(pSuffix, pSuffix + strlen("_lobby"), strlen(pSuffix + strlen("_lobby")) + 1);
+    }
+    if (wchar_t* pArg = wcsstr(GetCommandLineW(), L"+connect_lobby"))
+    {
+        wchar_t* pSuffix = pArg + wcslen(L"+connect");
+        wmemmove(pSuffix, pSuffix + wcslen(L"_lobby"), wcslen(pSuffix + wcslen(L"_lobby")) + 1);
+    }
+}
+
 bool Init()
 {
     if (MH_Initialize() != MH_OK)
@@ -168,6 +185,7 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD ul_reason_for_call, LPVOID lpReserv
     case DLL_PROCESS_ATTACH:
         g_module = hModule;
         Log::Debug("Attach RedirectPlay");
+        RewriteLobbyInviteArgument();
         if (!SLibRelay::Load())
         {
             return FALSE;
