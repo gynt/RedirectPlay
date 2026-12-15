@@ -352,7 +352,7 @@ void CSteamPlayClient::OnReceiveInfo(TSteamMessageUniquePtr pSteamMessage)
 
 	if (message.auth)
 	{
-		m_authTicket = SteamUser()->GetAuthSessionTicket(response.pToken, sizeof(response.pToken), &response.tokenLen);
+		m_authTicket = SteamUser()->GetAuthSessionTicket(response.pToken, sizeof(response.pToken), &response.tokenLen, nullptr);
 		if (response.tokenLen < 1)
 		{
 			Log::WarnClient("Got invalid auth session ticket!");

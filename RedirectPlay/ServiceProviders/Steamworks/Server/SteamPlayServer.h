@@ -7,6 +7,7 @@
 #include "DirectX/dplay.h"
 
 #include <functional> // needed for callbacks
+#include <thread>
 #include <unordered_map>
 
 class CSteamPlayServer

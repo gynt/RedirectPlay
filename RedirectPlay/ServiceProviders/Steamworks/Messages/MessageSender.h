@@ -88,7 +88,7 @@ public:
 
 		int64 messageNumberOrResult;
 		SteamNetworkingMessage_t* ptr = pSteamMessage.release();
-		pSockets->SendMessages(1, &ptr, &messageNumberOrResult);
+		pSockets->SendMessages(1, &ptr, &messageNumberOrResult, true);
 
 		if (messageNumberOrResult < 0)
 		{
