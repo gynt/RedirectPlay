@@ -167,7 +167,7 @@ HRESULT CSteamPlayProvider::Create(DPSESSIONDESC2& description)
 
 	SSteamServerSettings settings;
 	DPDescToSettings(settings, description);
-	if (!ShowServerSettings(settings))
+	if ((GetAsyncKeyState(VK_SHIFT) & 0x8000) && !ShowServerSettings(settings))
 	{
 		return DPERR_CANCELLED;
 	}
